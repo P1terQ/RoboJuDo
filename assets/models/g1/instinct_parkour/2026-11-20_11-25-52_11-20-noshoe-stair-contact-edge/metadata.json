@@ -1,0 +1,75 @@
+{
+  "task_id": "Instinct-Parkour-Target-Amp-G1-NoShoe-EdgeCurriculum-v0",
+  "source_run": "2026-11-20_11-25-52_11-20-noshoe-stair-contact-edge",
+  "checkpoint": "model_26000.pt",
+  "checkpoint_sha256": "99ba7dc6101c5ea3af1069ff5aa1ab44928a1f7fa2455e57780fa428ef1449d2",
+  "checkpoint_iter": 26000,
+  "obs_format": {
+    "policy": {
+      "base_ang_vel": [
+        24
+      ],
+      "projected_gravity": [
+        24
+      ],
+      "velocity_commands": [
+        24
+      ],
+      "joint_pos": [
+        232
+      ],
+      "joint_vel": [
+        232
+      ],
+      "actions": [
+        232
+      ],
+      "depth_image": [
+        8,
+        18,
+        32
+      ]
+    },
+    "critic": {
+      "base_lin_vel": [
+        24
+      ],
+      "base_ang_vel": [
+        24
+      ],
+      "projected_gravity": [
+        24
+      ],
+      "velocity_commands": [
+        24
+      ],
+      "joint_pos": [
+        232
+      ],
+      "joint_vel": [
+        232
+      ],
+      "actions": [
+        232
+      ],
+      "depth_image": [
+        8,
+        18,
+        32
+      ]
+    }
+  },
+  "num_actions": 29,
+  "use_policy_normalizer": true,
+  "teacher_depth_encoder": false,
+  "native_amp_actor": false,
+  "runtime_normalizer_source_ranges": [
+    [
+      0,
+      5376
+    ]
+  ],
+  "blind_mode": false,
+  "policy_class": "EncoderMoEActorCritic",
+  "onnx_max_abs_error": 7.152557373046875e-07
+}
