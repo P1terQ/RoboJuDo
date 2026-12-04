@@ -220,3 +220,13 @@ pre-commit run --all-files
 ## 许可证
 
 本项目使用 [CC BY 4.0](LICENSE) 许可证，完整条款请参阅许可证文件。
+
+## 三类部署接口边界
+
+RoboJuDo 当前整理版保留三类运行入口：
+
+1. **Motion mimic / LocoMimic**：G1/H2 在 MuJoCo 中切换 locomotion policy 和 motion policy，并提供对应 Unitree 实机配置。
+2. **Locomotion / recovery**：G1 AMP locomotion/recovery 的 sim2sim 和实机部署入口。
+3. **Depth parkour**：G1 深度输入 parkour 的 MuJoCo sim2sim、深度 encoder、actor 和 normalizer，以及对应实机配置。
+
+`whole_body_tracking` 的 IsaacLab policy、`AMP_mjlab` 的 mjlab WBT/AMP policy、`InstinctMJ` 的 `.pt` checkpoint 和 `PhysHSI` checkpoint 不会因为复制到资源目录就自动兼容 RoboJuDo。接入 RoboJuDo 前必须确认机器人关节顺序、观测维度、action scale、normalizer 和模型输入输出一致，并在对应 config/policy/pipeline 中注册。
