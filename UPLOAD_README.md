@@ -25,3 +25,7 @@ python scripts/run_pipeline.py -c g1_amp_parkour_hybrid_native_amp_no_shoe_terra
 实机配置启动前必须修改实际 `net_if`，并先完成 Unitree SDK、DDS、low-state 和急停检查。真实机器人任务不要直接从 GitHub checkout 后启动，先确认模型、机器人 XML 和配置版本一致。
 
 权重建议使用 Git LFS。
+
+## 接入外部 policy 的边界
+
+RoboJuDo 保留三类接口：G1/H2 motion mimic/LocoMimic、locomotion/recovery，以及 G1 depth parkour sim2sim/实机部署。来自 `whole_body_tracking`、`AMP_mjlab`、`InstinctMJ` 或 `PhysHSI` 的 checkpoint 只有在关节顺序、观测维度、action scale、normalizer 和 pipeline 配置一致时才能接入，不能仅通过复制权重文件自动兼容。
