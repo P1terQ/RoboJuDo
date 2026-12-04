@@ -1,5 +1,21 @@
 # RoboJuDo
 
+## 本次整理版说明
+
+GitHub 仓库：[P1terQ/RoboJuDo](https://github.com/P1terQ/RoboJuDo)
+
+本仓库是 G1/H2 的部署与策略集成入口，包含 MuJoCo sim2sim、Unitree 实机接口、LocoMimic 和 G1 depth parkour。上传整理版保留一个完整的 G1 parkour 模型包：
+
+```text
+assets/models/g1/instinct_parkour/2026-11-20_11-25-52_11-20-noshoe-stair-contact-edge/
+  actor.onnx
+  0-depth_encoder.onnx
+  policy_normalizer.npz
+  metadata.json
+```
+
+四个文件必须配套使用。首次克隆后先执行 `git lfs install` 和 `git lfs pull`，再按照本 README 进行仿真验证。实机部署前必须额外检查 Unitree SDK、DDS、网络接口、low-state 和急停配置。
+
 RoboJuDo 是一个面向人形机器人的 Python 策略部署框架，将控制器、环境、策略和运行管线解耦，使策略可以先在 MuJoCo 中验证，再部署到 Unitree 实机。
 
 当前公司仓库只维护以下任务族：
